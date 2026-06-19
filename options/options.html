@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Translator Options</title>
+  <link type="text/css" rel="stylesheet" href="options.css">
+</head>
+
+<body>
+  <!-- Hidden SVG Sprites Sheet -->
+  <svg style="display: none;">
+    <defs>
+      <symbol id="icon-engine" viewBox="0 0 24 24">
+        <path
+          d="M19 15v2h-6v-2h6m0-6v2h-6V9h6M5 15h6v2H5v-2m0-6h6v2H5V9m14-5c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H5c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2h14m0 2H5v12h14V6z" />
+      </symbol>
+      <symbol id="icon-selection" viewBox="0 0 24 24">
+        <path
+          d="M3 3h2v2H3V3m4 0h2v2H7V3m4 0h2v2h-2V3m4 0h2v2h-2V3m4 0h2c1.1 0 2 .9 2 2v2h-2V5h-2V3M3 7h2v2H3V7m16 0h2v2h-2V7m-16 4h2v2H3v-2m16 0h2v2h-2v-2m-16 4h2v2H3v-2m16 0h2v2h-2v-2m-16 4h2c0 1.1.9 2 2 2h2v-2H7v-2H3m4 4h2v-2H7v2m4 0h2v-2h-2v2m4 0h2v-2h-2v2m4 0h2V19h-2v2z" />
+      </symbol>
+      <symbol id="icon-keyboard" viewBox="0 0 24 24">
+        <path
+          d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 4h-2v-2h2v2zm0-3h-2V8h2v2z" />
+      </symbol>
+      <symbol id="icon-storage" viewBox="0 0 24 24">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6m0-8h-2V7h2v2z" />
+      </symbol>
+      <symbol id="icon-palette" viewBox="0 0 24 24">
+        <path
+          d="M12 3a9 9 0 0 0-9 9c0 4.97 4.03 9 9 9 .83 0 1.5-.67 1.5-1.5 0-.39-.15-.75-.39-1.04a1.54 1.54 0 0 1-.36-1.02c0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" />
+      </symbol>
+      <symbol id="icon-text" viewBox="0 0 24 24">
+        <path d="M2.5 4v3h5v12h3V7h5V4h-13zm19 5h-9v3h3v7h3v-7h3V9z" />
+      </symbol>
+      <symbol id="icon-language" viewBox="0 0 24 24">
+        <path
+          d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.34-.14 2 0 .66.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 0 1 5.08 16zm2.95-8H5.08a7.987 7.987 0 0 1 3.31-3.56C7.79 5.69 7.33 6.89 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.34-.16-2 0-.66.07-1.34.16-2h4.68c.09.66.16 1.34.16 2 0 .66-.07 1.34-.16 2zm.28 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a7.987 7.987 0 0 1-3.31 3.56zM16.36 14c.08-.66.14-1.34.14-2 0-.66-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z" />
+      </symbol>
+      <symbol id="icon-device" viewBox="0 0 24 24">
+        <path
+          d="M4 6h16v10H4A2 2 0 0 0 2 12V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6zm18 12H2v2h20v-2z" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="app-header">
+    <div class="logo"></div>
+    <h1 class="headline-large">Translator SideBar</h1>
+    <p class="body-medium">Configure translation configurations and hardware acceleration settings.</p>
+  </header>
+
+  <main class="container">
+    <!-- Section: AI Core Settings -->
+    <section class="settings-card">
+      <h2 class="title-medium">
+        <svg class="sprite-icon">
+          <use href="#icon-engine"></use>
+        </svg>
+        AI Engine Selection
+      </h2>
+      <div class="control-row">
+        <div class="radio-group-container">
+          <label class="md-radio" for="builtin">
+            <input name="aitype" type="radio" id="builtin">
+            <span class="radio-label">Built-in Gemini Nano AI (Default)</span>
+          </label>
+          <label class="md-radio" for="offline">
+            <input name="aitype" type="radio" id="offline">
+            <span class="radio-label">NLLB-200 AI (Transformers.js Local)</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Behavior Preferences -->
+    <section class="settings-card">
+      <h2 class="title-medium">General Behavior</h2>
+
+      <!-- Toggle: Trigger on Selection -->
+      <div class="control-row">
+        <div class="setting-info">
+          <span class="body-large">Text Selection Trigger</span>
+          <span class="body-small">Start dynamic translation immediately upon selecting text on any webpage.</span>
+        </div>
+        <label class="md-switch">
+          <input data-pref="options.trigger" type="checkbox">
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+
+      <hr class="divider">
+
+      <!-- Toggle: Enter Key Trigger -->
+      <div class="control-row">
+        <div class="setting-info">
+          <span class="body-large">Enter Key Execution</span>
+          <span class="body-small">Allow pressing the Enter key inside the input area to execute translations.</span>
+        </div>
+        <label class="md-switch">
+          <input data-pref="options.enter" type="checkbox">
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+
+      <hr class="divider">
+
+      <!-- Toggle: Memory Retention -->
+      <div class="control-row">
+        <div class="setting-info">
+          <span class="body-large">Retain Input History</span>
+          <span class="body-small">Automatically cache and restore your last translated text session when
+            opening.</span>
+        </div>
+        <label class="md-switch">
+          <input data-pref="options.store" type="checkbox">
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Section: Custom Styling options -->
+    <section class="settings-card">
+      <h2 class="title-medium">Custom Styling</h2>
+
+      <!-- Color Picker -->
+      <div class="control-row">
+        <div class="setting-info">
+          <span class="body-large">Sidebar Text Color</span>
+          <span class="body-small">Select a color scheme for primary translated text representation.</span>
+        </div>
+        <div class="color-picker-wrapper">
+          <input data-pref="sidebar.color" type="color" class="md-color-picker">
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- Font Size Config -->
+      <div class="control-row">
+        <div class="setting-info">
+          <span class="body-large">Sidebar Font Size</span>
+          <span class="body-small">Scale the text rendering size in the output window.</span>
+        </div>
+        <div class="input-number-wrapper">
+          <input data-pref="sidebar.font" type="number" min="10" max="32" class="md-input-number">
+          <span class="input-suffix">px</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Languages & Localization -->
+    <section class="settings-card">
+      <h2 class="title-medium">Languages</h2>
+
+      <!-- Source Language Picker -->
+      <div class="control-row flex-column">
+        <div class="setting-info w-100">
+          <span class="body-large">Default Source Language</span>
+          <span class="body-small">Specify the expected input language structure.</span>
+        </div>
+        <div class="select-wrapper w-100">
+          <select data-pref="language.source" class="md-select"></select>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- Target Language Picker -->
+      <div class="control-row flex-column">
+        <div class="setting-info w-100">
+          <span class="body-large">Default Target Language</span>
+          <span class="body-small">Specify the preferred translation output configuration.</span>
+        </div>
+        <div class="select-wrapper w-100">
+          <select data-pref="language.target" class="md-select"></select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Backend Hardware Control -->
+    <section class="settings-card device-control-section">
+      <h2 class="title-medium">Hardware & Performance</h2>
+      <div class="control-row flex-column">
+        <div class="setting-info w-100">
+          <span class="body-large">Choose Device Backend</span>
+          <span class="body-small">Direct heavy local tensor calculations via WebGPU or fall back to standard
+            WebAssembly.</span>
+        </div>
+        <div class="select-wrapper w-100">
+          <select data-pref="options.device" class="md-select">
+            <option value="webgpu">GPU Acceleration (WebGPU)</option>
+            <option value="wasm">CPU Fallback Execution (WASM)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="options.js"></script>
+</body>
+
+</html>

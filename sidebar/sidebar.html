@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link type="text/css" rel="stylesheet" href="sidebar.css">
+</head>
+
+<body>
+  <!-- Hidden SVG Sprites Sheet -->
+  <svg style="display: none;">
+    <defs>
+      <!-- Action Symbols -->
+      <symbol id="icon-download" viewBox="0 0 24 24">
+        <path d="M5 20h14v-2H5v2zm7-18L5.33 11h4V16h5.33v-5h4L12 2z" />
+      </symbol>
+      <symbol id="icon-translate" viewBox="0 0 24 24">
+        <path
+          d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75l1.13 3h2l-5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z" />
+      </symbol>
+      <symbol id="icon-theme" viewBox="0 0 24 24">
+        <path
+          d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z" />
+      </symbol>
+      <symbol id="icon-options" viewBox="0 0 24 24">
+        <path
+          d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z" />
+      </symbol>
+      <symbol id="icon-arrow-down" viewBox="0 0 24 24">
+        <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <main class="container" status="loading">
+    <div class="workspace-layout">
+
+      <!-- Input Panel Container -->
+      <div class="workspace-card input-card">
+        <textarea class="input" dir="auto" placeholder="Enter text or select translation material..."></textarea>
+      </div>
+
+      <!-- System Flow Indicator -->
+      <div class="flow-indicator">
+        <div class="flow-line"></div>
+        <div class="flow-badge">
+          <svg class="flow-icon">
+            <use href="#icon-arrow-down"></use>
+          </svg>
+        </div>
+        <div class="flow-line"></div>
+      </div>
+
+      <!-- Output Panel Container -->
+      <div class="workspace-card output-card">
+        <textarea class="result" dir="auto" readonly placeholder="Translation output will appear here..."></textarea>
+      </div>
+    </div>
+
+    <!-- Material Design Linear & Circle Combo Loader Overlay -->
+    <div class="loader-container">
+      <svg class="loader" viewBox="0 0 50 50">
+        <circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="4"></circle>
+      </svg>
+    </div>
+  </main>
+
+  <!-- Navigation & Core Actions Footer -->
+  <footer class="footer">
+    <nav class="footer-nav">
+      <!-- Built-in Gemini Nano Resource Download Button (Only displayed when downloadable flag is present) -->
+      <button id="download" class="nav-button red-indicator" title="Download Local Translation Resources">
+        <svg class="nav-icon">
+          <use href="#icon-download"></use>
+        </svg>
+      </button>
+
+      <button id="translate" class="nav-button filled-button" title="Translate Text">
+        <svg class="nav-icon">
+          <use href="#icon-translate"></use>
+        </svg>
+      </button>
+
+      <button id="theme" class="nav-button" title="Toggle Theme (Dark / Light)">
+        <svg class="nav-icon">
+          <use href="#icon-theme"></use>
+        </svg>
+      </button>
+
+      <button id="options" class="nav-button" title="Open Settings Panel">
+        <svg class="nav-icon">
+          <use href="#icon-options"></use>
+        </svg>
+      </button>
+    </nav>
+  </footer>
+
+  <script src="language.js"></script>
+  <script src="sidebar.js"></script>
+</body>
+
+</html>
