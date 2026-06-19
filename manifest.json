@@ -11,7 +11,8 @@
     "32": "icons/32.png",
     "48": "icons/48.png",
     "64": "icons/64.png",
-    "128": "icons/128.png"
+    "128": "icons/128.png",
+    "256": "icons/128.png"
   },
 
   "action": {
@@ -20,7 +21,9 @@
       "16": "icons/16.png",
       "32": "icons/32.png",
       "48": "icons/48.png",
-      "64": "icons/64.png"
+      "64": "icons/64.png",
+      "128": "icons/128.png",
+      "256": "icons/128.png"
     }
   },
 
@@ -34,6 +37,16 @@
     "open_in_tab": true,
     "page": "options/options.html"
   },
+
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "options/languages.json",
+        "sidebar/vendor/wasm/ort-wasm-simd-threaded.jsep.wasm"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ],
 
   "content_scripts": [
     {
@@ -50,15 +63,5 @@
 
   "content_security_policy": {
     "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
-  },
-
-  "web_accessible_resources": [
-    {
-      "resources": [
-        "options/languages.json",
-        "sidebar/vendor/wasm/ort-wasm-simd-threaded.jsep.wasm"
-      ],
-      "matches": ["<all_urls>"]
-    }
-  ]
+  }
 }

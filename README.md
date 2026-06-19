@@ -1,4 +1,4 @@
-# Translator SideBar (Using AI) - v3.0
+# Translator SideBar (Using AI)
 
 An offline translation workspace built inside Chrome's sidebar. This extension supports two secure, local translation architectures: Chrome's built-in Gemini Nano AI engine and a fully local NLLB-200 translation pipeline powered by Transformers.js with hardware acceleration.
 
