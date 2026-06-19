@@ -8,10 +8,8 @@
 </head>
 
 <body>
-  <!-- Hidden SVG Sprites Sheet -->
   <svg style="display: none;">
     <defs>
-      <!-- Action Symbols -->
       <symbol id="icon-download" viewBox="0 0 24 24">
         <path d="M5 20h14v-2H5v2zm7-18L5.33 11h4V16h5.33v-5h4L12 2z" />
       </symbol>
@@ -36,12 +34,9 @@
   <main class="container" status="loading">
     <div class="workspace-layout">
 
-      <!-- Input Panel Container -->
       <div class="workspace-card input-card">
         <textarea class="input" dir="auto" placeholder="Enter text or select translation material..."></textarea>
       </div>
-
-      <!-- System Flow Indicator -->
       <div class="flow-indicator">
         <div class="flow-line"></div>
         <div class="flow-badge">
@@ -52,13 +47,11 @@
         <div class="flow-line"></div>
       </div>
 
-      <!-- Output Panel Container -->
       <div class="workspace-card output-card">
         <textarea class="result" dir="auto" readonly placeholder="Translation output will appear here..."></textarea>
       </div>
     </div>
 
-    <!-- Material Design Linear & Circle Combo Loader Overlay -->
     <div class="loader-container">
       <svg class="loader" viewBox="0 0 50 50">
         <circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="4"></circle>
@@ -66,10 +59,8 @@
     </div>
   </main>
 
-  <!-- Navigation & Core Actions Footer -->
   <footer class="footer">
     <nav class="footer-nav">
-      <!-- Built-in Gemini Nano Resource Download Button (Only displayed when downloadable flag is present) -->
       <button id="download" class="nav-button red-indicator" title="Download Local Translation Resources">
         <svg class="nav-icon">
           <use href="#icon-download"></use>

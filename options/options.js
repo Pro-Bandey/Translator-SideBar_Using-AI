@@ -1,6 +1,3 @@
-/**
- * Translator SideBar - Options Page Controller
- */
 
 const background = {
   message: {},
@@ -67,7 +64,6 @@ const config = {
 
     const pref = elem.getAttribute("data-pref");
 
-    // Request current preference state on connect
     background.send("get", pref);
 
     elem.addEventListener("change", function () {
@@ -98,7 +94,6 @@ const config = {
     const targetPrefs = [...document.querySelectorAll("*[data-pref]")];
 
     try {
-      // Dynamic loading of languages mapping list
       const response = await fetch(chrome.runtime.getURL("options/languages.json"));
       const languages = await response.json();
 
@@ -117,7 +112,6 @@ const config = {
         }
       }
     } catch (err) {
-      // Handle asset load failures safely
     }
 
     if (offlineRadio) {
@@ -142,7 +136,6 @@ const config = {
       });
     }
 
-    // Connect form inputs dynamically to background listeners
     targetPrefs.forEach((elem) => {
       const pref = elem.getAttribute("data-pref");
       config.prefElements[pref] = config.connectElement(elem);

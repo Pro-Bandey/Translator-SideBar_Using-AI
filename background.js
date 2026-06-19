@@ -1,6 +1,3 @@
-/**
- * Translator SideBar - Background System Broker (Service Worker)
- */
 
 const DEFAULT_PREFERENCES = {
   "options.engine": "builtin",
@@ -19,7 +16,6 @@ const DEFAULT_PREFERENCES = {
 
 let activeSidebarPort = null;
 
-// Configure Chrome to open the sidebar when the action toolbar icon is clicked
 if (chrome.sidePanel && typeof chrome.sidePanel.setPanelBehavior === "function") {
   chrome.sidePanel
     .setPanelBehavior({ openPanelOnActionClick: true })
@@ -28,7 +24,6 @@ if (chrome.sidePanel && typeof chrome.sidePanel.setPanelBehavior === "function")
     });
 }
 
-// Initialize Storage with system defaults upon installation
 chrome.runtime.onInstalled.addListener(() => {
   chrome.storage.local.get(null, (existing) => {
     const initializedData = { ...DEFAULT_PREFERENCES };
@@ -41,29 +36,24 @@ chrome.runtime.onInstalled.addListener(() => {
   });
 });
 
-// Manage connections with active instances of the Sidebar
 chrome.runtime.onConnect.addListener((port) => {
   if (port.name === "sidebar") {
     activeSidebarPort = port;
 
-    // Cleanup port tracking when the sidebar panel is closed
     port.onDisconnect.addListener(() => {
       activeSidebarPort = null;
     });
   }
 });
 
-// Handle incoming control signals across system boundaries
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (!request || !request.path) return;
 
-  // Process triggers originating from target pages
   if (request.path === "page-to-background") {
     if (request.method === "translate" && request.data) {
       chrome.storage.local.get(["options.trigger"], (settings) => {
         const isTriggerActive = settings["options.trigger"] !== false;
 
-        // Forward selected text payload to open sidebar instances
         if (activeSidebarPort) {
           activeSidebarPort.postMessage({
             path: "background-to-sidebar",
@@ -78,7 +68,6 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     }
   }
 
-  // Process triggers originating from the Options workspace
   if (request.path === "options-to-background") {
     if (request.method === "get" && request.data) {
       chrome.storage.local.get([request.data], (result) => {
@@ -88,7 +77,6 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
           method: "set",
           data: { pref: request.data, value: value }
         }).catch(() => {
-          // Swallow inactive channel exceptions safely
         });
       });
     }
@@ -99,18 +87,15 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
       update[pref] = value;
 
       chrome.storage.local.set(update, () => {
-        // Trigger page refresh across sub-systems on configuration adjustments
         if (pref === "options.engine" || pref === "language.source" || pref === "language.target" || pref === "options.device") {
           broadcastToSubsystems("reload");
         } else {
-          // Push updated configurations to live sidebar sessions
           pushConfigurationToSidebar();
         }
       });
     }
   }
 
-  // Process triggers originating from the Sidebar panel workspace
   if (request.path === "sidebar-to-background") {
     if (request.method === "load") {
       pushConfigurationToSidebar();
@@ -141,13 +126,9 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     }
   }
 
-  // Keep messaging state alive dynamically
   return false;
 });
 
-/**
- * Retrieve, structure, and dispatch standard settings payload to active sidebars
- */
 function pushConfigurationToSidebar() {
   if (!activeSidebarPort) return;
 
@@ -175,9 +156,6 @@ function pushConfigurationToSidebar() {
   });
 }
 
-/**
- * Signal synchronized updates to options page and sidebar UI contexts
- */
 function broadcastToSubsystems(methodName) {
   if (activeSidebarPort) {
     activeSidebarPort.postMessage({
@@ -189,6 +167,5 @@ function broadcastToSubsystems(methodName) {
     path: "background-to-options",
     method: methodName
   }).catch(() => {
-    // Suppress context boundary errors
   });
 }

@@ -1,7 +1,3 @@
-/**
- * Translator SideBar - Language Mappings Directory (NLLB-200 standard to Chrome Translation parameters)
- */
-
 const NLLB_TO_CHROME = {
   "ace_Arab": "ace",         // Acehnese (Arabic script)
   "ace_Latn": "ace",         // Acehnese (Latin script)

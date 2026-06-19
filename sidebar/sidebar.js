@@ -1,7 +1,3 @@
-/**
- * Translator SideBar - Sidebar Controller
- */
-
 const background = {
   port: null,
   message: {},
@@ -45,7 +41,6 @@ const background = {
   }
 };
 
-// Polyfill mapping between Chrome experimental built-in Translation API specs
 const translatorEngine = window.Translator || (self.translation && self.translation.createTranslator ? {
   availability: async (opt) => {
     try {
@@ -91,7 +86,6 @@ const config = {
       input.value = e.text;
     }
 
-    // Bind custom style tokens defined by the options panel
     document.documentElement.style.setProperty("--color", e.color);
     document.documentElement.style.setProperty("--font", e.font + "px");
     document.documentElement.setAttribute("theme", e.theme || "light");
@@ -146,7 +140,6 @@ const config = {
             }
             return chunks;
           } catch (err) {
-            // Fall back to standard boundary partition constraints on processing failure
           }
         }
 
