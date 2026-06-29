@@ -122,7 +122,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     }
 
     if (request.method === "support" || request.method === "donation") {
-      chrome.tabs.create({ url: "https://Pro-Bandey.github.com/Projects/?Pro=Translator-SideBar_Using-AI" });
+      chrome.tabs.create({ url: "https://Pro-Bandey.github.com/?id==Translator-SideBar_Using-AI" });
     }
   }
 

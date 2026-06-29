@@ -4,7 +4,7 @@
   "version": "3.0",
   "description": "Translate text within the sidebar panel via two different AI engines (fully offline).",
   "author": "Pro Bandey",
-  "homepage_url": "https://Pro-Bandey.github.com/Projects/?Pro=Translator-SideBar_Using-AI",
+  "homepage_url": "https://Pro-Bandey.github.com/?id==Translator-SideBar_Using-AI",
 
   "icons": {
     "16": "icons/16.png",
